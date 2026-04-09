@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentação Técnica — Agente de Suporte EasyJur</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ej-red: #E5293F;
+  --ej-red-dark: #A82130;
+  --ej-surface: #F9F9F9;
+  --ej-elevated: #FFFFFF;
+  --ej-text: #191919;
+  --ej-text-secondary: #7F919A;
+  --ej-text-muted: #ACBAC2;
+  --ej-border: #E5E7EB;
+  --ej-success: #10B981;
+  --ej-warning: #F59E0B;
+  --ej-info: #3B82F6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Montserrat', sans-serif; background: var(--ej-surface); color: var(--ej-text); line-height: 1.6; display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar { width: 260px; min-width: 260px; background: var(--ej-elevated); border-right: 1px solid var(--ej-border); position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; z-index: 50; display: flex; flex-direction: column; }
+.sidebar-logo { padding: 1.5rem; border-bottom: 1px solid var(--ej-border); display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 32px; height: 32px; background: var(--ej-red); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 16px; flex-shrink: 0; }
+.logo-text { font-weight: 700; font-size: 15px; }
+.logo-text span { color: var(--ej-red); }
+.sidebar-label { padding: 1.25rem 1.25rem 0.5rem; font-size: 10px; font-weight: 700; color: var(--ej-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.sidebar-item { display: flex; align-items: center; gap: 8px; padding: 8px 1.25rem; font-size: 13px; font-weight: 500; color: var(--ej-text-secondary); cursor: pointer; border-left: 3px solid transparent; transition: all 0.15s; text-decoration: none; }
+.sidebar-item:hover { background: var(--ej-surface); color: var(--ej-text); }
+.sidebar-item.active { background: rgba(229,41,63,0.06); color: var(--ej-red); border-left-color: var(--ej-red); font-weight: 600; }
+.sidebar-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.sidebar-footer { margin-top: auto; padding: 1rem 1.25rem; border-top: 1px solid var(--ej-border); font-size: 11px; color: var(--ej-text-muted); }
+
+/* MAIN */
+.main { margin-left: 260px; flex: 1; }
+.topbar { background: var(--ej-elevated); border-bottom: 1px solid var(--ej-border); padding: 1rem 2.5rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 40; }
+.topbar-title { font-size: 14px; font-weight: 600; color: var(--ej-text-secondary); }
+.topbar-badge { background: rgba(229,41,63,0.08); color: var(--ej-red); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.content { padding: 2.5rem; max-width: 900px; }
+
+/* SECTIONS */
+.section { margin-bottom: 3.5rem; scroll-margin-top: 80px; }
+.section-header { margin-bottom: 1.5rem; }
+.section-tag { display: inline-block; background: rgba(229,41,63,0.08); color: var(--ej-red); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.section-title { font-size: 24px; font-weight: 800; line-height: 1.2; margin-bottom: 0.75rem; }
+.section-title span { color: var(--ej-red); }
+.section-desc { font-size: 14px; color: var(--ej-text-secondary); line-height: 1.75; max-width: 700px; }
+
+h3 { font-size: 16px; font-weight: 700; margin-bottom: 0.75rem; margin-top: 1.75rem; display: flex; align-items: center; gap: 8px; }
+h3::before { content: ''; width: 3px; height: 16px; background: var(--ej-red); border-radius: 2px; }
+h4 { font-size: 14px; font-weight: 600; margin-bottom: 0.5rem; margin-top: 1.25rem; color: var(--ej-text); }
+
+p { font-size: 14px; color: var(--ej-text-secondary); line-height: 1.75; margin-bottom: 0.75rem; }
+p strong { color: var(--ej-text); font-weight: 600; }
+
+hr { border: none; border-top: 1px solid var(--ej-border); margin: 2.5rem 0; }
+
+/* CARDS */
+.card { background: var(--ej-elevated); border: 1px solid var(--ej-border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.card-title { font-size: 14px; font-weight: 700; margin-bottom: 0.75rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-bottom: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-bottom: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 1.5rem; }
+
+/* BADGES */
+.badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.b-red { background: rgba(229,41,63,0.1); color: var(--ej-red); }
+.b-yellow { background: rgba(245,158,11,0.12); color: #92400e; }
+.b-blue { background: rgba(59,130,246,0.1); color: #1e40af; }
+.b-green { background: rgba(16,185,129,0.1); color: #065f46; }
+.b-gray { background: var(--ej-surface); color: var(--ej-text-secondary); border: 1px solid var(--ej-border); }
+.b-orange { background: rgba(249,115,22,0.1); color: #9a3412; }
+
+/* FLOW */
+.flow { margin-bottom: 1.5rem; }
+.flow-step { display: flex; gap: 1rem; }
+.flow-side { display: flex; flex-direction: column; align-items: center; }
+.flow-dot { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.fd-red { background: rgba(229,41,63,0.1); color: var(--ej-red); border: 2px solid var(--ej-red); }
+.fd-gray { background: var(--ej-surface); color: var(--ej-text-secondary); border: 2px solid var(--ej-border); }
+.fd-green { background: rgba(16,185,129,0.1); color: #065f46; border: 2px solid #10b981; }
+.flow-line { width: 2px; background: var(--ej-border); flex: 1; min-height: 18px; margin: 3px 0; }
+.flow-body { flex: 1; padding-bottom: 1.5rem; padding-top: 5px; }
+.flow-h { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.flow-p { font-size: 13px; color: var(--ej-text-secondary); line-height: 1.7; }
+.flow-tag { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; background: rgba(229,41,63,0.08); color: var(--ej-red); }
+
+/* TABLE */
+.tbl-wrap { background: var(--ej-elevated); border: 1px solid var(--ej-border); border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: var(--ej-surface); padding: 10px 14px; text-align: left; font-weight: 700; font-size: 11px; color: var(--ej-text-secondary); border-bottom: 2px solid var(--ej-border); text-transform: uppercase; letter-spacing: 0.05em; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--ej-border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--ej-surface); }
+.td-mod { font-weight: 600; font-size: 13px; }
+.td-sub { font-size: 11px; color: var(--ej-text-muted); margin-top: 2px; }
+
+/* CODE */
+code { font-family: 'Courier New', monospace; font-size: 12px; background: var(--ej-surface); border: 1px solid var(--ej-border); border-radius: 4px; padding: 1px 6px; color: var(--ej-red); }
+.code-block { background: #191919; color: #e5e7eb; font-family: 'Courier New', monospace; font-size: 12px; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; line-height: 1.7; overflow-x: auto; }
+.code-block .kw { color: #f87171; }
+.code-block .str { color: #86efac; }
+.code-block .cmt { color: #6b7280; }
+.code-block .num { color: #fbbf24; }
+
+/* EXAMPLE */
+.example { background: var(--ej-elevated); border: 1px solid var(--ej-border); border-radius: 12px; overflow: hidden; margin-bottom: 1rem; }
+.example-head { padding: 0.875rem 1.25rem; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--ej-border); background: var(--ej-surface); }
+.example-body { padding: 1.25rem; }
+.example-quote { background: var(--ej-surface); border-left: 3px solid var(--ej-red); border-radius: 0 8px 8px 0; padding: 0.875rem 1rem; font-size: 13px; color: var(--ej-text-secondary); font-style: italic; margin-bottom: 1rem; line-height: 1.6; }
+.example-row { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin-bottom: 1rem; }
+.er-item { background: var(--ej-surface); border-radius: 8px; padding: 8px 10px; }
+.er-lbl { font-size: 10px; color: var(--ej-text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+.er-val { font-size: 13px; font-weight: 700; color: var(--ej-text); }
+.example-calc { background: rgba(229,41,63,0.04); border: 1px solid rgba(229,41,63,0.12); border-radius: 8px; padding: 0.875rem 1rem; font-size: 13px; line-height: 1.7; }
+
+/* CHURN TABLE */
+.churn-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-bottom: 1rem; }
+.churn-item { background: var(--ej-surface); border: 1px solid var(--ej-border); border-radius: 10px; padding: 0.875rem; }
+.churn-pts { font-size: 20px; font-weight: 800; color: var(--ej-red); }
+.churn-lbl { font-size: 11px; color: var(--ej-text-secondary); margin-top: 2px; line-height: 1.4; }
+
+/* FIELD */
+.field { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--ej-border); font-size: 13px; }
+.field:last-child { border-bottom: none; }
+.fk { color: var(--ej-text-secondary); font-weight: 500; }
+.fv { font-weight: 600; text-align: right; }
+
+/* ALERT */
+.alert { border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; font-size: 13px; line-height: 1.7; }
+.alert-info { background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.2); color: #1e40af; }
+.alert-warn { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.2); color: #92400e; }
+.alert-success { background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.2); color: #065f46; }
+.alert-red { background: rgba(229,41,63,0.06); border: 1px solid rgba(229,41,63,0.2); color: var(--ej-red-dark); }
+.alert strong { font-weight: 700; }
+
+/* PRIORITY SCALE */
+.prio-row { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+.prio-card { flex: 1; border-radius: 10px; padding: 1rem; text-align: center; }
+.pc-u { background: rgba(229,41,63,0.07); border: 1px solid rgba(229,41,63,0.2); }
+.pc-h { background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.2); }
+.pc-m { background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.2); }
+.pc-l { background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.2); }
+.pl { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+.pc-u .pl { color: var(--ej-red); }
+.pc-h .pl { color: #92400e; }
+.pc-m .pl { color: #1e40af; }
+.pc-l .pl { color: #065f46; }
+.ps { font-size: 11px; color: var(--ej-text-secondary); line-height: 1.5; }
+
+/* ENDPOINT */
+.endpoint { background: #191919; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 12px; }
+.ep-method { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; flex-shrink: 0; }
+.ep-get { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+.ep-post { background: rgba(59,130,246,0.2); color: #93c5fd; }
+.ep-url { font-family: 'Courier New', monospace; font-size: 13px; color: #e5e7eb; }
+.ep-desc { font-size: 12px; color: #6b7280; margin-left: auto; }
+
+/* TIMELINE */
+.timeline-item { display: flex; gap: 1rem; margin-bottom: 0; }
+.tl-side { display: flex; flex-direction: column; align-items: center; }
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ej-red); flex-shrink: 0; margin-top: 5px; }
+.tl-line { width: 1.5px; background: var(--ej-border); flex: 1; min-height: 24px; }
+.tl-body { flex: 1; padding-bottom: 1.25rem; }
+.tl-time { font-size: 11px; font-weight: 700; color: var(--ej-text-muted); margin-bottom: 2px; }
+.tl-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.tl-desc { font-size: 12px; color: var(--ej-text-secondary); line-height: 1.6; }
+
+@media(max-width:900px){
+  .sidebar{ display: none; }
+  .main { margin-left: 0; }
+  .grid-2,.grid-3,.grid-4{ grid-template-columns: 1fr; }
+  .churn-grid{ grid-template-columns: repeat(2,1fr); }
+  .example-row{ grid-template-columns: repeat(2,1fr); }
+  .prio-row{ flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">E</div>
+    <div class="logo-text">Easy<span>Jur</span></div>
+  </div>
+
+  <div class="sidebar-label">Visão geral</div>
+  <a class="sidebar-item active" href="#visao-geral"><div class="sidebar-dot"></div>O que é o agente</a>
+  <a class="sidebar-item" href="#arquitetura"><div class="sidebar-dot"></div>Arquitetura técnica</a>
+  <a class="sidebar-item" href="#endpoints"><div class="sidebar-dot"></div>Endpoints disponíveis</a>
+
+  <div class="sidebar-label">Fluxo de tickets</div>
+  <a class="sidebar-item" href="#webhook"><div class="sidebar-dot"></div>Recebimento via webhook</a>
+  <a class="sidebar-item" href="#canais"><div class="sidebar-dot"></div>Canais de entrada</a>
+  <a class="sidebar-item" href="#filas"><div class="sidebar-dot"></div>Sistema de filas Redis</a>
+
+  <div class="sidebar-label">Observações</div>
+  <a class="sidebar-item" href="#obs1"><div class="sidebar-dot"></div>Obs 1 — Contexto da empresa</a>
+  <a class="sidebar-item" href="#obs2"><div class="sidebar-dot"></div>Obs 2 — Dor do ticket</a>
+  <a class="sidebar-item" href="#obs3"><div class="sidebar-dot"></div>Obs 3 — Tickets similares</a>
+
+  <div class="sidebar-label">Categorização</div>
+  <a class="sidebar-item" href="#categ-fluxo"><div class="sidebar-dot"></div>Fluxo de categorização</a>
+  <a class="sidebar-item" href="#modulos"><div class="sidebar-dot"></div>Módulos do sistema</a>
+  <a class="sidebar-item" href="#planos"><div class="sidebar-dot"></div>Planos e pesos</a>
+  <a class="sidebar-item" href="#tipos"><div class="sidebar-dot"></div>Tipos de problema</a>
+  <a class="sidebar-item" href="#matriz"><div class="sidebar-dot"></div>Matriz de decisão</a>
+  <a class="sidebar-item" href="#exemplos"><div class="sidebar-dot"></div>Exemplos reais</a>
+
+  <div class="sidebar-label">Regras especiais</div>
+  <a class="sidebar-item" href="#churn"><div class="sidebar-dot"></div>Cálculo de churn</a>
+  <a class="sidebar-item" href="#chat-rules"><div class="sidebar-dot"></div>Regras para chat</a>
+  <a class="sidebar-item" href="#fallback"><div class="sidebar-dot"></div>Fallback automático</a>
+  <a class="sidebar-item" href="#ids"><div class="sidebar-dot"></div>IDs de empresa</a>
+
+  <div class="sidebar-footer">Agente de Suporte EasyJur · 2026</div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <span class="topbar-title">Documentação Técnica — Agente de Suporte Inteligente</span>
+    <span class="topbar-badge">Versão atual · Render Webhook</span>
+  </div>
+
+  <div class="content">
+
+    <!-- ===== VISÃO GERAL ===== -->
+    <div class="section" id="visao-geral">
+      <div class="section-header">
+        <div class="section-tag">Visão geral</div>
+        <div class="section-title">O que é o <span>Agente de Suporte</span></div>
+        <div class="section-desc">O Agente de Suporte é um sistema automatizado que enriquece tickets no HubSpot com inteligência sobre a empresa, o problema relatado e casos similares anteriores — tudo antes de o analista abrir o ticket pela primeira vez. Ele também categoriza a prioridade e move o ticket para a coluna correta da pipeline automaticamente.</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">Onde roda</div>
+          <p>Servidor Python hospedado no <strong>Render</strong> (instância gratuita mantida ativa via UptimeRobot). Conectado ao HubSpot via webhook e ao Contexto.AI para análise de linguagem natural.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">O que monitora</div>
+          <p>Monitora a <strong>pipeline de suporte</strong> (id: <code>0</code>) e processa apenas tickets que entram no estágio <strong>Novo</strong> (id: <code>1</code>). Outros pipelines e estágios são ignorados.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">O que entrega</div>
+          <p>Três observações automáticas: contexto da empresa com risco de churn, análise da dor do cliente, e sugestões de resolução baseadas em tickets similares resolvidos.</p>
+        </div>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>Infraestrutura:</strong> Python (http.server) + Redis (filas) + Contexto.AI (IA). Sem Flask, sem Gemini, sem bibliotecas Google. Dependências mínimas: <code>requests</code> e <code>redis</code>.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== ARQUITETURA ===== -->
+    <div class="section" id="arquitetura">
+      <div class="section-header">
+        <div class="section-tag">Arquitetura técnica</div>
+        <div class="section-title">Como o sistema <span>está organizado</span></div>
+        <div class="section-desc">O servidor roda 4 workers em threads paralelas. Cada worker consome uma fila Redis independente, garantindo que múltiplos tickets sejam processados simultaneamente sem conflito.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Arquivos do projeto</div>
+          <div class="field"><span class="fk"><code>app.py</code></span><span class="fv" style="font-size:12px;">Servidor HTTP + workers + webhook</span></div>
+          <div class="field"><span class="fk"><code>hubspot_client.py</code></span><span class="fv" style="font-size:12px;">Todas as chamadas à API HubSpot</span></div>
+          <div class="field"><span class="fk"><code>contexto_ai_client.py</code></span><span class="fv" style="font-size:12px;">Autenticação e chamadas ao Contexto.AI</span></div>
+          <div class="field"><span class="fk"><code>categorizacao.py</code></span><span class="fv" style="font-size:12px;">Lógica de prioridade e colunas</span></div>
+          <div class="field"><span class="fk"><code>obs1_contexto_empresa.py</code></span><span class="fv" style="font-size:12px;">Observação 1</span></div>
+          <div class="field"><span class="fk"><code>obs2_dor_ticket.py</code></span><span class="fv" style="font-size:12px;">Observação 2</span></div>
+          <div class="field"><span class="fk"><code>obs3_similares.py</code></span><span class="fv" style="font-size:12px;">Observação 3</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">4 workers em paralelo</div>
+          <div class="field"><span class="fk"><code>worker_categ</code></span><span class="fv" style="font-size:12px;">Consome <code>fila_categorizacao</code></span></div>
+          <div class="field"><span class="fk"><code>worker_obs1</code></span><span class="fv" style="font-size:12px;">Consome <code>fila_obs1</code></span></div>
+          <div class="field"><span class="fk"><code>worker_obs2</code></span><span class="fv" style="font-size:12px;">Consome <code>fila_obs2</code></span></div>
+          <div class="field"><span class="fk"><code>worker_chat</code></span><span class="fv" style="font-size:12px;">Varre <code>fila_chat</code> a cada 30min</span></div>
+          <div style="margin-top:1rem;padding:0.875rem;background:var(--ej-surface);border-radius:8px;font-size:12px;color:var(--ej-text-secondary);line-height:1.6;">Os workers usam <code>brpop</code> com timeout de 10s — ficam em espera bloqueante e acordam imediatamente quando um novo item entra na fila.</div>
+        </div>
+      </div>
+
+      <h3>Variáveis de ambiente obrigatórias</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Variável</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td><code>ACCESS_TOKEN_HUBSPOT</code></td><td>Token <code>pat-...</code> do App Privado HubSpot</td></tr>
+            <tr><td><code>REDIS_URL</code></td><td>URL do Redis no Render Key Value</td></tr>
+            <tr><td><code>CONTEXTO_AI_API_URL</code></td><td>URL base da API Contexto.AI</td></tr>
+            <tr><td><code>CONTEXTO_AI_USERNAME</code></td><td>Usuário para autenticação no Contexto.AI</td></tr>
+            <tr><td><code>CONTEXTO_AI_PASSWORD</code></td><td>Senha para autenticação no Contexto.AI</td></tr>
+            <tr><td><code>PYTHONUNBUFFERED</code></td><td>Definir como <code>1</code> para logs em tempo real</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== ENDPOINTS ===== -->
+    <div class="section" id="endpoints">
+      <div class="section-header">
+        <div class="section-tag">Endpoints</div>
+        <div class="section-title">Endpoints <span>disponíveis</span></div>
+        <div class="section-desc">Todos os endpoints são acessíveis via URL do servidor. Os endpoints GET podem ser acessados diretamente no navegador.</div>
+      </div>
+
+      <div class="endpoint"><span class="ep-method ep-get">GET</span><span class="ep-url">/health</span><span class="ep-desc">Health check · UptimeRobot</span></div>
+      <div class="endpoint"><span class="ep-method ep-get">GET</span><span class="ep-url">/status-filas</span><span class="ep-desc">Tamanho de cada fila + tickets de chat</span></div>
+      <div class="endpoint"><span class="ep-method ep-get">GET</span><span class="ep-url">/limpar-filas</span><span class="ep-desc">Limpa todas as filas Redis</span></div>
+      <div class="endpoint"><span class="ep-method ep-get">GET</span><span class="ep-url">/reprocessar-novos</span><span class="ep-desc">Busca tickets no estágio Novo e reprocessa</span></div>
+      <div class="endpoint"><span class="ep-method ep-post">POST</span><span class="ep-url">/webhook</span><span class="ep-desc">Recebe eventos do HubSpot</span></div>
+
+      <div class="alert alert-warn" style="margin-top:1rem;">
+        <strong>/reprocessar-novos</strong> é assíncrono — responde imediatamente com <code>{"status": "reprocessamento iniciado em background"}</code> e processa em uma thread separada. Use quando mover tickets manualmente para o estágio Novo sem criar um novo ticket.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== WEBHOOK ===== -->
+    <div class="section" id="webhook">
+      <div class="section-header">
+        <div class="section-tag">Fluxo de tickets</div>
+        <div class="section-title">Recebimento via <span>webhook</span></div>
+        <div class="section-desc">O HubSpot envia um evento POST ao servidor toda vez que um ticket é criado. O servidor valida se o ticket é elegível e distribui para as filas.</div>
+      </div>
+
+      <h3>Critérios de elegibilidade</h3>
+      <p>O ticket só é processado se <strong>ambas</strong> as condições forem verdadeiras:</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Pipeline de suporte</div>
+          <p>Propriedade <code>hs_pipeline</code> deve ser igual a <code>"0"</code>. Tickets de outras pipelines são ignorados silenciosamente.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Estágio Novo</div>
+          <p>Propriedade <code>hs_pipeline_stage</code> deve ser igual a <code>"1"</code>. Tickets criados em outros estágios são ignorados.</p>
+        </div>
+      </div>
+
+      <h3>O que acontece quando um ticket é aceito</h3>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-gray">1</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Resposta imediata ao HubSpot</div>
+            <div class="flow-p">O servidor responde <code>200 OK</code> imediatamente após receber o evento. O processamento acontece em background para não bloquear o HubSpot.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-gray">2</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Detecção do canal de entrada</div>
+            <div class="flow-p">O sistema verifica <code>hs_object_source</code> e o subject do ticket para determinar se veio por chat, e-mail ou formulário. Tickets com "CHAT" na origem ou "ticket criado por bot" no subject são tratados como chat.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-red">3</div></div>
+          <div class="flow-body">
+            <div class="flow-h">Distribuição para as filas</div>
+            <div class="flow-p">O ticket é adicionado às filas simultaneamente. A fila de categorização sempre recebe o ID do ticket. As filas de observações recebem um JSON com o ID e a flag de canal.</div>
+            <span class="flow-tag">Todas as filas recebem o ticket ao mesmo tempo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== CANAIS ===== -->
+    <div class="section" id="canais">
+      <div class="section-header">
+        <div class="section-tag">Canais de entrada</div>
+        <div class="section-title">Como cada canal <span>é tratado</span></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="border-left:3px solid var(--ej-info);">
+          <div class="card-title">Formulário / E-mail</div>
+          <p>Fluxo padrão. Obs 1 aguarda 60s, Obs 2 aguarda 120s e extrai o primeiro e-mail recebido com direção <code>INCOMING_EMAIL</code>. Obs 3 dispara após Obs 1 + Obs 2 concluírem.</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--ej-warning);">
+          <div class="card-title">Chat (direto)</div>
+          <p>Obs 1 e Obs 3 rodam normalmente. Obs 2 vai para a <code>fila_chat</code> e aguarda o encerramento da conversa. O <code>worker_chat</code> varre a fila a cada 30 minutos.</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--ej-red);">
+          <div class="card-title">Chat via Bot</div>
+          <p>Detectado pelo subject contendo "ticket criado por bot". Mesmo tratamento do chat direto. As mensagens do <code>Easybot</code> e <code>Agente do Suporte</code> são filtradas — apenas mensagens reais do cliente são analisadas.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== FILAS ===== -->
+    <div class="section" id="filas">
+      <div class="section-header">
+        <div class="section-tag">Sistema de filas</div>
+        <div class="section-title">Como as filas <span>Redis funcionam</span></div>
+        <div class="section-desc">O Redis é o mecanismo de comunicação entre o webhook e os workers. Cada fila é uma lista Redis consumida por um worker dedicado.</div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Fila</th><th>Conteúdo</th><th>Consumida por</th><th>Comportamento</th></tr></thead>
+          <tbody>
+            <tr><td><code>fila_categorizacao</code></td><td>ID do ticket (string)</td><td><code>worker_categ</code></td><td>brpop · processa imediatamente</td></tr>
+            <tr><td><code>fila_obs1</code></td><td>JSON com ticket_id e e_chat</td><td><code>worker_obs1</code></td><td>brpop · aguarda 60s antes de processar</td></tr>
+            <tr><td><code>fila_obs2</code></td><td>ID do ticket (string)</td><td><code>worker_obs2</code></td><td>brpop · aguarda 120s antes de processar</td></tr>
+            <tr><td><code>fila_chat</code></td><td>JSON com ticket_id e timestamp</td><td><code>worker_chat</code></td><td>lrange · varrido a cada 30min</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Chaves de sinalização Redis</h3>
+      <p>Além das filas, o sistema usa chaves temporárias para coordenar a ordem de disparo das observações. Todas expiram em 24 horas.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Chave</th><th>Significado</th><th>Expiração</th></tr></thead>
+          <tbody>
+            <tr><td><code>obs1_concluida:{ticket_id}</code></td><td>Obs 1 foi processada com sucesso</td><td>24h</td></tr>
+            <tr><td><code>obs2_concluida:{ticket_id}</code></td><td>Obs 2 foi processada com sucesso</td><td>24h</td></tr>
+            <tr><td><code>obs3_disparada:{ticket_id}</code></td><td>Obs 3 já foi disparada (evita duplicação)</td><td>24h</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>Limite do Redis free (Render):</strong> 10.000 requisições/dia. O <code>brpop</code> com timeout de 10s gera ~8.640 verificações/dia por worker — dentro do limite para os workers de obs. O <code>worker_chat</code> usa <code>lrange</code> a cada 30min, gerando apenas ~48 verificações/dia.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== OBS 1 ===== -->
+    <div class="section" id="obs1">
+      <div class="section-header">
+        <div class="section-tag">Observação 1</div>
+        <div class="section-title">Contexto da <span>Empresa</span></div>
+        <div class="section-desc">A primeira observação entrega ao analista uma visão completa do histórico da empresa: volume de tickets, plano contratado, problema recorrente, risco de churn e os 3 tickets mais recentes com resumo gerado pelo Contexto.AI.</div>
+      </div>
+
+      <h3>Sequência de execução</h3>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-gray">1</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Aguarda 60 segundos</div>
+            <div class="flow-p">Garante que o HubSpot propagou todas as propriedades do ticket antes de consultar. Crítico para tickets clonados onde o <code>plano_contratado_easyjur</code> pode demorar alguns segundos para aparecer.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-gray">2</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Busca tickets da empresa nos últimos 30 dias</div>
+            <div class="flow-p">Usa o campo <code>id_empresa_ej</code> do ticket para filtrar todos os tickets da mesma empresa na pipeline de suporte (<code>hs_pipeline = 0</code>) com <code>createdate >= hoje - 30 dias</code>. O ticket atual é excluído da contagem.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-gray">3</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Lê o plano do ticket</div>
+            <div class="flow-p">Busca a propriedade <code>plano_contratado_easyjur</code> diretamente do ticket — preenchida automaticamente via integração EasyJur. Não precisa buscar na empresa.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-red">4</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Calcula risco de churn</div>
+            <div class="flow-p">Sistema de pontos que combina volume de tickets, prioridades, recorrência de problemas e plano contratado. Resultado: Baixo / Médio / Alto / Crítico.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-red">5</div></div>
+          <div class="flow-body">
+            <div class="flow-h">Contexto.AI resume os 3 tickets mais recentes</div>
+            <div class="flow-p">Para cada um dos 3 tickets mais recentes da empresa, o Contexto.AI gera um resumo de 1 frase com o essencial do problema. Links diretos para o HubSpot são incluídos.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>O que aparece na observação</h3>
+      <div class="grid-2">
+        <div class="card">
+          <div class="field"><span class="fk">Total de tickets (30 dias)</span><span class="fv">Contagem real · pipeline 0</span></div>
+          <div class="field"><span class="fk">Plano contratado</span><span class="fv"><code>plano_contratado_easyjur</code></span></div>
+          <div class="field"><span class="fk">Problema mais recorrente</span><span class="fv">tipo_de_servico mais frequente</span></div>
+          <div class="field"><span class="fk">Risco de Churn</span><span class="fv">Pontuação + classificação</span></div>
+          <div class="field"><span class="fk">Fatores considerados</span><span class="fv">Lista detalhada dos pontos</span></div>
+          <div class="field" style="border:none;"><span class="fk">Últimos 3 tickets</span><span class="fv">Resumo IA + link HubSpot</span></div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:0.875rem;">Risco de Churn — classificação</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge b-green">🟢 Baixo</span><span style="font-size:12px;color:var(--ej-text-secondary);">0 a 29 pontos</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge b-blue">🟡 Médio</span><span style="font-size:12px;color:var(--ej-text-secondary);">30 a 59 pontos</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge b-yellow">🟠 Alto</span><span style="font-size:12px;color:var(--ej-text-secondary);">60 a 84 pontos</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge b-red">🔴 Crítico</span><span style="font-size:12px;color:var(--ej-text-secondary);">85+ pontos</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== OBS 2 ===== -->
+    <div class="section" id="obs2">
+      <div class="section-header">
+        <div class="section-tag">Observação 2</div>
+        <div class="section-title">Contexto e Dor <span>do Ticket</span></div>
+        <div class="section-desc">A segunda observação analisa o conteúdo real da solicitação do cliente — seja via e-mail, formulário ou chat — e extrai a dor e o contexto em linguagem clara para o analista agir rapidamente.</div>
+      </div>
+
+      <h3>Extração de conteúdo por canal</h3>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">Formulário / E-mail</div>
+          <p>Aguarda 120s. Busca o primeiro e-mail com direção <code>INCOMING_EMAIL</code> ordenado por data. Fallback para o campo <code>content</code> do ticket se não houver e-mail.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Chat</div>
+          <p>Aguarda encerramento do chat (timeout 2h na Obs 2). Extrai mensagens do tipo <code>MESSAGE</code> e <code>WELCOME_MESSAGE</code> cujo <code>createdBy</code> começa com <code>V-</code> (clientes visitantes).</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Filtros aplicados</div>
+          <p>Mensagens de <code>Easybot</code> e <code>Agente do Suporte</code> são removidas antes da análise. Apenas o conteúdo genuíno do cliente chega ao Contexto.AI.</p>
+        </div>
+      </div>
+
+      <h3>O que o Contexto.AI retorna</h3>
+      <div class="code-block"><span class="cmt">// JSON retornado pelo Contexto.AI</span>
+{
+  <span class="str">"dor"</span>: <span class="str">"O cliente está reportando falha na captura de publicações do Diário Oficial. O sistema exibe andamentos em processos que não existem nos portais públicos, comprometendo a integridade dos dados processuais."</span>,
+  <span class="str">"contexto"</span>: <span class="str">"Bug sistêmico no módulo de monitoramento processual com alta urgência. O problema afeta múltiplos processos e o cliente já forneceu exemplos detalhados para investigação técnica."</span>
+}</div>
+
+      <div class="alert alert-info">
+        <strong>Contagem de tickets:</strong> a Obs 2 também exibe o total de tickets da empresa nos últimos 30 dias, usando o mesmo <code>id_empresa_ej</code> que a Obs 1 — garantindo que os números sejam idênticos nas duas observações.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== OBS 3 ===== -->
+    <div class="section" id="obs3">
+      <div class="section-header">
+        <div class="section-tag">Observação 3</div>
+        <div class="section-title">Tickets Similares <span>e Resolução</span></div>
+        <div class="section-desc">A terceira observação busca casos similares já resolvidos — tanto da mesma empresa quanto da base geral — e apresenta como cada problema foi solucionado, acelerando o diagnóstico do analista.</div>
+      </div>
+
+      <h3>Quando dispara</h3>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Tickets de e-mail/formulário</div>
+          <p>Dispara após <strong>Obs 1 E Obs 2</strong> concluírem. O coordenador monitora as chaves Redis <code>obs1_concluida</code> e <code>obs2_concluida</code> e dispara a Obs 3 assim que ambas estiverem presentes.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Tickets de chat</div>
+          <p>Dispara após <strong>apenas a Obs 1</strong> concluir — sem esperar a Obs 2. O analista recebe as sugestões de resolução enquanto o chat ainda pode estar em andamento.</p>
+        </div>
+      </div>
+
+      <h3>Como a similaridade é calculada — 3 etapas</h3>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-gray">1</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Extração de palavras-chave do ticket atual</div>
+            <div class="flow-p">Python extrai palavras relevantes de todos os campos disponíveis: <code>subject</code>, <code>demanda_apresentada_pelo_cliente</code>, <code>tipo_de_servico</code>, <code>content</code>, e mensagens reais do chat ou e-mail. Stopwords são removidas (de, da, do, em, no, etc.).</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-gray">2</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Pré-filtro Jaccard — top 5 candidatos</div>
+            <div class="flow-p">Para cada candidato (tickets resolvidos), calcula o score de interseção de palavras: <code>|A ∩ B| / |A ∪ B|</code>. Os 5 com maior score são enviados ao Contexto.AI. Candidatos com score zero são descartados.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-red">3</div></div>
+          <div class="flow-body">
+            <div class="flow-h">Contexto.AI seleciona os 3 mais relevantes</div>
+            <div class="flow-p">Recebe os 5 candidatos pré-filtrados e retorna os índices dos 3 com maior similaridade semântica real. Se nenhum tiver alta similaridade, pode retornar menos de 3. Evita sugestões irrelevantes forçadas.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Duas buscas independentes</h3>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">📌 Histórico da empresa</div>
+          <p>Busca tickets resolvidos onde <code>id_empresa_ej</code> é igual ao do ticket atual. Sem limite de data — considera toda a história da empresa. Até 3 similares exibidos.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">📌 Base geral</div>
+          <p>Busca tickets resolvidos de qualquer empresa, filtrando pelo mesmo <code>tipo_de_servico</code> do ticket atual. Tickets já usados no bloco da empresa são excluídos. Até 3 similares exibidos.</p>
+        </div>
+      </div>
+
+      <h3>Como a resolução é obtida</h3>
+      <p>Para cada ticket similar encontrado, o sistema tenta obter a resolução nesta ordem:</p>
+      <p><strong>1.</strong> Último e-mail enviado pelo analista (direção <code>OUTGOING_EMAIL</code>) → <strong>2.</strong> Última mensagem de chat enviada pelo analista (não visitante) → <strong>3.</strong> Se nenhum encontrado: "Resolução não documentada."</p>
+      <p>O Contexto.AI então gera um resumo de 1 a 2 frases da resolução para facilitar a leitura do analista.</p>
+    </div>
+
+    <hr>
+
+    <!-- ===== CATEG FLUXO ===== -->
+    <div class="section" id="categ-fluxo">
+      <div class="section-header">
+        <div class="section-tag">Categorização</div>
+        <div class="section-title">Fluxo de <span>categorização</span></div>
+        <div class="section-desc">A categorização define a prioridade do ticket e move para a coluna correta da pipeline. É o primeiro processo a rodar — antes das observações — mas espera o conteúdo completo antes de decidir.</div>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-gray">1</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Aguarda 30s para propagação das propriedades</div>
+            <div class="flow-p">Garante que <code>plano_contratado_easyjur</code> e outras propriedades estejam disponíveis antes de consultar. Crítico para tickets clonados.</div>
+            <span class="flow-tag">30 segundos</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-gray">2</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Aguarda chat fechar (somente para tickets de chat)</div>
+            <div class="flow-p">Para garantir que a análise inclua o conteúdo completo da conversa. A varredura acontece a cada 30 segundos com timeout de 24 horas.</div>
+            <span class="flow-tag">Somente se canal = chat</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-red">3</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Pré-detecção de módulo por palavras-chave</div>
+            <div class="flow-p">Python analisa o conteúdo do ticket procurando termos mapeados para cada módulo. Essa sugestão é enviada ao Contexto.AI como contexto adicional, melhorando a precisão.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-red">4</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Contexto.AI classifica o ticket</div>
+            <div class="flow-p">Retorna JSON com <code>modulo</code>, <code>tipo_problema</code> e <code>prioridade_base</code>. A prioridade base é calculada pela matriz módulo × plano.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-red">5</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Ajuste por tipo de problema</div>
+            <div class="flow-p">A prioridade base é reduzida conforme o tipo identificado. Uma dúvida de cliente Growth+ sobre financeiro parte de URGENT mas chega a MEDIUM após o ajuste.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-gray">6</div><div class="flow-line"></div></div>
+          <div class="flow-body">
+            <div class="flow-h">Verifica se ticket ainda está no estágio Novo (somente chat)</div>
+            <div class="flow-p">Para tickets de chat: antes de mover, verifica se o analista não moveu o ticket manualmente enquanto aguardava. Se já foi movido, a prioridade não é alterada mas o processamento continua normalmente.</div>
+            <span class="flow-tag">Somente se canal = chat</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-side"><div class="flow-dot fd-green">7</div></div>
+          <div class="flow-body">
+            <div class="flow-h">Atualiza o HubSpot</div>
+            <div class="flow-p">Define <code>hs_ticket_priority</code> (LOW/MEDIUM/HIGH/URGENT) e <code>hs_pipeline_stage</code> para a coluna correta.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Colunas da pipeline</h3>
+      <div class="prio-row">
+        <div class="prio-card pc-u"><div class="pl">URGENT</div><div class="ps">Coluna Alta<br><code style="font-size:10px;">ID 1338631792</code></div></div>
+        <div class="prio-card pc-h"><div class="pl">HIGH</div><div class="ps">Coluna Alta<br><code style="font-size:10px;">ID 1338631792</code></div></div>
+        <div class="prio-card pc-m"><div class="pl">MEDIUM</div><div class="ps">Coluna Média<br><code style="font-size:10px;">ID 1338631793</code></div></div>
+        <div class="prio-card pc-l"><div class="pl">LOW</div><div class="ps">Coluna Baixa<br><code style="font-size:10px;">ID 1338631794</code></div></div>
+      </div>
+      <div class="alert alert-warn">URGENT e HIGH vão para a mesma coluna (Alta). A diferença fica registrada no campo <code>hs_ticket_priority</code> para filtragens internas e relatórios.</div>
+    </div>
+
+    <hr>
+
+    <!-- ===== MÓDULOS ===== -->
+    <div class="section" id="modulos">
+      <div class="section-header">
+        <div class="section-tag">Módulos</div>
+        <div class="section-title">Módulos do <span>sistema EasyJur</span></div>
+        <div class="section-desc">O sistema reconhece 6 módulos distintos, cada um com peso diferente na matriz de decisão. O módulo é identificado pelo Contexto.AI com auxílio do pré-filtro de palavras-chave.</div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Módulo</th><th>Funcionalidades</th><th>Palavras-chave detectadas</th><th>Peso</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="td-mod">Jurídico, Processual e Consultivo</div><div class="td-sub">juridico</div></td>
+              <td>Processos, Movimentações, Intimações, Publicações, Prazos, Agenda, Pessoas, Projetos</td>
+              <td>processo, intimação, publicação, prazo, diário oficial, andamento, captura</td>
+              <td><span class="badge b-red">Máximo</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-mod">Financeiro</div><div class="td-sub">financeiro</div></td>
+              <td>Receitas, Despesas, Fluxo de Caixa, DRE, Conta Bancária, Asaas, Honorários</td>
+              <td>financeiro, receita, despesa, dre, asaas, honorário, lançamento, pagamento</td>
+              <td><span class="badge b-orange">Alto</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-mod">Documentos</div><div class="td-sub">documentos</div></td>
+              <td>GED, Modelos, Tags, Jurisprudência, Biblioteca Digital, Contratos</td>
+              <td>documento, modelo, jurisprudência, biblioteca, ged, contrato, minuta</td>
+              <td><span class="badge b-yellow">Moderado</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-mod">Gestão Estratégica e Automações</div><div class="td-sub">gestao</div></td>
+              <td>Dashboards, Legal Analytics, Novos Negócios, Relatórios Automáticos</td>
+              <td>dashboard, analytics, relatório, automação, indicador, meta</td>
+              <td><span class="badge b-blue">Médio-baixo</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-mod">Configurações e Acesso</div><div class="td-sub">configuracoes</div></td>
+              <td>Usuários, Cargos, Senioridade, Equipes, Campos, Centro de Custo, Grupos</td>
+              <td>configuração, usuário, cargo, equipe, permissão, senha, perfil</td>
+              <td><span class="badge b-green">Baixo</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-mod">Produtos com IA</div><div class="td-sub">produtos_ia</div></td>
+              <td>JurisAI, JurisAI Copilot, Controladoria Inteligente, SmartDocs, Análise de Publicações</td>
+              <td>jurisai, smartdocs, controladoria inteligente, copilot, ia</td>
+              <td><span class="badge b-green">Baixo</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== PLANOS ===== -->
+    <div class="section" id="planos">
+      <div class="section-header">
+        <div class="section-tag">Planos</div>
+        <div class="section-title">Planos e <span>seus pesos</span></div>
+        <div class="section-desc">O plano do cliente é lido diretamente da propriedade <code>plano_contratado_easyjur</code> do ticket — preenchida automaticamente pela integração EasyJur. Não requer busca adicional na empresa.</div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Plano</th><th>Nome interno</th><th>Importância</th><th>Pontos churn</th><th>Comportamento na categorização</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Growth+</strong></td><td><code>Growth+</code></td><td><span class="badge b-red">Máxima</span></td><td>+5</td><td>Recebe URGENT em módulos críticos (jurídico, financeiro)</td></tr>
+            <tr><td><strong>Growth</strong></td><td><code>Growth</code></td><td><span class="badge b-orange">Muito alta</span></td><td>+5</td><td>Recebe URGENT em jurídico, HIGH em financeiro</td></tr>
+            <tr><td><strong>Standard</strong></td><td><code>Standard</code></td><td><span class="badge b-yellow">Intermediária</span></td><td>+15</td><td>Recebe HIGH em módulos críticos</td></tr>
+            <tr><td><strong>Premium</strong></td><td><code>Premium</code></td><td><span class="badge b-blue">Básica</span></td><td>+30</td><td>Recebe HIGH em jurídico, MEDIUM nos demais</td></tr>
+            <tr><td><strong>Starter</strong></td><td><code>Starter</code></td><td><span class="badge b-blue">Básica</span></td><td>+30</td><td>Mesmo comportamento do Premium</td></tr>
+            <tr><td><strong>Trial</strong></td><td><code>Trial</code></td><td><span class="badge b-gray">Conversão</span></td><td>+40</td><td>Prioridade aumentada — cliente ainda não converteu</td></tr>
+            <tr><td><strong>Enterprise</strong></td><td><code>Enterprise</code></td><td><span class="badge b-red">Especial</span></td><td>0</td><td>Contrato robusto — LOW no churn, HIGH na categorização</td></tr>
+            <tr><td><strong>EasyCall</strong></td><td><code>EasyCall</code></td><td><span class="badge b-gray">Específico</span></td><td>+10</td><td>Produto específico — peso moderado</td></tr>
+            <tr><td><strong>Convênio</strong></td><td><code>Convênio</code></td><td><span class="badge b-gray">Específico</span></td><td>+15</td><td>Depende do acordo — tratado como Standard</td></tr>
+            <tr><td><strong>Legal CRM</strong></td><td><code>legal_crm</code></td><td><span class="badge b-gray">Específico</span></td><td>0</td><td>Produto específico — peso muito baixo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== TIPOS ===== -->
+    <div class="section" id="tipos">
+      <div class="section-header">
+        <div class="section-tag">Tipos de problema</div>
+        <div class="section-title">Como o tipo <span>ajusta a prioridade</span></div>
+        <div class="section-desc">O tipo do problema é o terceiro eixo da categorização. Ele garante que uma dúvida simples — mesmo de um cliente Growth+ em um módulo crítico — não ocupe a fila de alta prioridade indevidamente.</div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Tipo</th><th>Descrição</th><th>Ajuste</th><th>Exemplos</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-red">falha_critica</span></td>
+              <td>Sistema indisponível, dados perdidos, processo não capturado, erro que impede o trabalho</td>
+              <td><strong>0 níveis</strong> — mantém prioridade</td>
+              <td>"Não capturou minhas publicações", "sistema fora do ar", "perdi dados"</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-orange">bug</span></td>
+              <td>Comportamento incorreto, sistema ainda funciona parcialmente</td>
+              <td><strong>−1 nível</strong></td>
+              <td>"Andamentos duplicados", "valor calculado errado", "botão não funciona"</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">duvida</span></td>
+              <td>Pergunta sobre como usar uma funcionalidade existente</td>
+              <td><strong>−2 níveis</strong></td>
+              <td>"Como configuro X?", "onde encontro Y?", "como funciona Z?"</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-gray">configuracao</span></td>
+              <td>Ajuste de preferência, setup inicial, personalização</td>
+              <td><strong>−2 níveis</strong></td>
+              <td>"Preciso adicionar um usuário", "quero mudar o e-mail de notificação"</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-green">sugestao</span></td>
+              <td>Pedido de melhoria, nova funcionalidade, ideia</td>
+              <td><strong>−3 níveis</strong></td>
+              <td>"Seria possível adicionar X?", "gostaríamos de ter Y no sistema"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>Escala de prioridade:</strong> LOW → MEDIUM → HIGH → URGENT. O ajuste desce o número de níveis indicado. Uma prioridade já em LOW não desce mais — permanece em LOW.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== MATRIZ ===== -->
+    <div class="section" id="matriz">
+      <div class="section-header">
+        <div class="section-tag">Matriz de decisão</div>
+        <div class="section-title">Módulo × Plano → <span>Prioridade base</span></div>
+        <div class="section-desc">A matriz define a prioridade base antes do ajuste por tipo. O Contexto.AI consulta essa lógica implicitamente no prompt — e o sistema tem a mesma matriz em Python como fallback.</div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:32%;">Módulo</th>
+              <th>Growth+</th>
+              <th>Growth</th>
+              <th>Standard</th>
+              <th>Premium / Starter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="td-mod">Jurídico / Processual</div><div class="td-sub">Processos, Intimações, Prazos, Publicações</div></td>
+              <td><span class="badge b-red">URGENT</span></td>
+              <td><span class="badge b-red">URGENT</span></td>
+              <td><span class="badge b-yellow">HIGH</span></td>
+              <td><span class="badge b-yellow">HIGH</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-mod">Financeiro</div><div class="td-sub">Receitas, Despesas, DRE, Asaas</div></td>
+              <td><span class="badge b-red">URGENT</span></td>
+              <td><span class="badge b-yellow">HIGH</span></td>
+              <td><span class="badge b-blue">MEDIUM</span></td>
+              <td><span class="badge b-blue">MEDIUM</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-mod">Documentos</div><div class="td-sub">GED, Modelos, Jurisprudência</div></td>
+              <td><span class="badge b-yellow">HIGH</span></td>
+              <td><span class="badge b-blue">MEDIUM</span></td>
+              <td><span class="badge b-blue">MEDIUM</span></td>
+              <td><span class="badge b-green">LOW</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-mod">Gestão e Automações</div><div class="td-sub">Dashboards, Analytics, Relatórios</div></td>
+              <td><span class="badge b-blue">MEDIUM</span></td>
+              <td><span class="badge b-blue">MEDIUM</span></td>
+              <td><span class="badge b-green">LOW</span></td>
+              <td><span class="badge b-green">LOW</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-mod">Configurações e Acesso</div><div class="td-sub">Usuários, Cargos, Permissões</div></td>
+              <td><span class="badge b-blue">MEDIUM</span></td>
+              <td><span class="badge b-green">LOW</span></td>
+              <td><span class="badge b-green">LOW</span></td>
+              <td><span class="badge b-green">LOW</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-mod">Produtos com IA</div><div class="td-sub">JurisAI, SmartDocs, Controladoria</div></td>
+              <td><span class="badge b-green">LOW</span></td>
+              <td><span class="badge b-green">LOW</span></td>
+              <td><span class="badge b-green">LOW</span></td>
+              <td><span class="badge b-green">LOW</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== EXEMPLOS ===== -->
+    <div class="section" id="exemplos">
+      <div class="section-header">
+        <div class="section-tag">Exemplos reais</div>
+        <div class="section-title">Como a lógica se comporta <span>na prática</span></div>
+      </div>
+
+      <div class="example">
+        <div class="example-head"><span class="badge b-red">URGENT → MEDIUM</span><strong style="font-size:13px;margin-left:4px;">Dúvida de cliente Growth+ sobre financeiro</strong></div>
+        <div class="example-body">
+          <div class="example-quote">"Olá, preciso entender como funciona o módulo de DRE. Como posso visualizar os resultados por período e exportar para Excel?"</div>
+          <div class="example-row">
+            <div class="er-item"><div class="er-lbl">Módulo</div><div class="er-val">Financeiro</div></div>
+            <div class="er-item"><div class="er-lbl">Plano</div><div class="er-val">Growth+</div></div>
+            <div class="er-item"><div class="er-lbl">Tipo</div><div class="er-val">Dúvida</div></div>
+            <div class="er-item"><div class="er-lbl">Ajuste</div><div class="er-val">−2 níveis</div></div>
+          </div>
+          <div class="example-calc">Financeiro × Growth+ = base <span class="badge b-red">URGENT</span> → dúvida (−2) → <span class="badge b-blue">MEDIUM</span> → <strong>Coluna Média · ID 1338631793</strong></div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head"><span class="badge b-yellow">HIGH mantido</span><strong style="font-size:13px;margin-left:4px;">Falha crítica em jurídico — cliente Premium</strong></div>
+        <div class="example-body">
+          <div class="example-quote">"O sistema não capturou minhas publicações do Diário Oficial de hoje. Tenho um prazo vencendo amanhã e não consigo visualizar as intimações. Isso está comprometendo meu trabalho."</div>
+          <div class="example-row">
+            <div class="er-item"><div class="er-lbl">Módulo</div><div class="er-val">Jurídico</div></div>
+            <div class="er-item"><div class="er-lbl">Plano</div><div class="er-val">Premium</div></div>
+            <div class="er-item"><div class="er-lbl">Tipo</div><div class="er-val">Falha crítica</div></div>
+            <div class="er-item"><div class="er-lbl">Ajuste</div><div class="er-val">0 níveis</div></div>
+          </div>
+          <div class="example-calc">Jurídico × Premium = base <span class="badge b-yellow">HIGH</span> → falha crítica (0) → <span class="badge b-yellow">HIGH</span> → <strong>Coluna Alta · ID 1338631792</strong></div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head"><span class="badge b-red">URGENT → HIGH</span><strong style="font-size:13px;margin-left:4px;">Bug em jurídico — cliente Growth</strong></div>
+        <div class="example-body">
+          <div class="example-quote">"Os andamentos processuais estão aparecendo duplicados em todos os processos. Já tentei atualizar a página mas o problema persiste. Está dificultando o acompanhamento dos casos."</div>
+          <div class="example-row">
+            <div class="er-item"><div class="er-lbl">Módulo</div><div class="er-val">Jurídico</div></div>
+            <div class="er-item"><div class="er-lbl">Plano</div><div class="er-val">Growth</div></div>
+            <div class="er-item"><div class="er-lbl">Tipo</div><div class="er-val">Bug</div></div>
+            <div class="er-item"><div class="er-lbl">Ajuste</div><div class="er-val">−1 nível</div></div>
+          </div>
+          <div class="example-calc">Jurídico × Growth = base <span class="badge b-red">URGENT</span> → bug (−1) → <span class="badge b-yellow">HIGH</span> → <strong>Coluna Alta · ID 1338631792</strong></div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head"><span class="badge b-blue">MEDIUM → LOW</span><strong style="font-size:13px;margin-left:4px;">Sugestão de melhoria — Growth+</strong></div>
+        <div class="example-body">
+          <div class="example-quote">"Seria possível adicionar um filtro por responsável na tela de relatórios automáticos? Facilitaria muito o trabalho da nossa equipe no dia a dia."</div>
+          <div class="example-row">
+            <div class="er-item"><div class="er-lbl">Módulo</div><div class="er-val">Gestão</div></div>
+            <div class="er-item"><div class="er-lbl">Plano</div><div class="er-val">Growth+</div></div>
+            <div class="er-item"><div class="er-lbl">Tipo</div><div class="er-val">Sugestão</div></div>
+            <div class="er-item"><div class="er-lbl">Ajuste</div><div class="er-val">−3 níveis</div></div>
+          </div>
+          <div class="example-calc">Gestão × Growth+ = base <span class="badge b-blue">MEDIUM</span> → sugestão (−3) → <span class="badge b-green">LOW</span> → <strong>Coluna Baixa · ID 1338631794</strong></div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-head"><span class="badge b-blue">MEDIUM mantido</span><strong style="font-size:13px;margin-left:4px;">Configuração de usuário — Growth+</strong></div>
+        <div class="example-body">
+          <div class="example-quote">"Preciso adicionar dois novos usuários ao sistema e definir as permissões de acesso para cada um. Podem ter acesso somente leitura ao módulo financeiro."</div>
+          <div class="example-row">
+            <div class="er-item"><div class="er-lbl">Módulo</div><div class="er-val">Configurações</div></div>
+            <div class="er-item"><div class="er-lbl">Plano</div><div class="er-val">Growth+</div></div>
+            <div class="er-item"><div class="er-lbl">Tipo</div><div class="er-val">Configuração</div></div>
+            <div class="er-item"><div class="er-lbl">Ajuste</div><div class="er-val">−2 níveis</div></div>
+          </div>
+          <div class="example-calc">Configurações × Growth+ = base <span class="badge b-blue">MEDIUM</span> → configuração (−2) → <span class="badge b-green">LOW</span> → <strong>Coluna Baixa · ID 1338631794</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== CHURN ===== -->
+    <div class="section" id="churn">
+      <div class="section-header">
+        <div class="section-tag">Regras especiais</div>
+        <div class="section-title">Cálculo de <span>risco de churn</span></div>
+        <div class="section-desc">O risco de churn é calculado por acumulação de pontos. Cada fator identificado adiciona ou remove pontos. O total define a classificação final exibida na Obs 1.</div>
+      </div>
+
+      <div class="churn-grid">
+        <div class="churn-item"><div class="churn-pts">+50</div><div class="churn-lbl">Mais de 10 tickets nos últimos 30 dias</div></div>
+        <div class="churn-item"><div class="churn-pts">+30</div><div class="churn-lbl">Entre 6 e 10 tickets nos últimos 30 dias</div></div>
+        <div class="churn-item"><div class="churn-pts">+10</div><div class="churn-lbl">Entre 3 e 5 tickets nos últimos 30 dias</div></div>
+        <div class="churn-item"><div class="churn-pts">+25</div><div class="churn-lbl">Mesmo tipo de serviço repetido 3x ou mais</div></div>
+        <div class="churn-item"><div class="churn-pts">+20</div><div class="churn-lbl">Possui ticket com prioridade ALTA</div></div>
+        <div class="churn-item"><div class="churn-pts">+40</div><div class="churn-lbl">Plano Trial</div></div>
+        <div class="churn-item"><div class="churn-pts">+30</div><div class="churn-lbl">Plano Premium ou Starter</div></div>
+        <div class="churn-item"><div class="churn-pts">+15</div><div class="churn-lbl">Plano Standard ou Convênio</div></div>
+        <div class="churn-item"><div class="churn-pts">+10</div><div class="churn-lbl">Plano EasyCall</div></div>
+        <div class="churn-item"><div class="churn-pts">+5</div><div class="churn-lbl">Plano Growth ou Growth+</div></div>
+        <div class="churn-item"><div class="churn-pts">0</div><div class="churn-lbl">Plano Enterprise ou Legal CRM</div></div>
+        <div class="churn-item"><div class="churn-pts">-10</div><div class="churn-lbl">Primeiro ticket da empresa (cliente novo)</div></div>
+      </div>
+
+      <div class="alert alert-success">
+        <strong>Exemplo prático:</strong> empresa com 8 tickets (30 pts) + problema recorrente (25 pts) + plano Premium (30 pts) = 85 pts → <strong>🔴 Crítico</strong>. O analista vê isso imediatamente ao abrir o ticket.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== CHAT RULES ===== -->
+    <div class="section" id="chat-rules">
+      <div class="section-header">
+        <div class="section-tag">Regras especiais</div>
+        <div class="section-title">Regras específicas <span>para tickets via chat</span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Obs 1 — roda normalmente</div>
+          <p>Assim que o ticket entra, a Obs 1 já inicia (após 60s). O analista recebe o contexto da empresa enquanto o chat ainda pode estar acontecendo.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Obs 2 — fila exclusiva</div>
+          <p>Vai para a <code>fila_chat</code> com o timestamp de entrada. O <code>worker_chat</code> varre a cada 30 minutos. Se o chat estiver encerrado, processa. Se não, aguarda a próxima varredura. Timeout de 24h.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Obs 3 — dispara após Obs 1</div>
+          <p>Para chat, a Obs 3 não espera a Obs 2. Dispara assim que a Obs 1 concluir — o analista já tem sugestões de resolução durante o atendimento.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Categorização — verifica estágio antes de mover</div>
+          <p>Após o chat fechar e a categorização ser calculada, o sistema verifica se o ticket ainda está no estágio Novo. Se o analista já moveu o ticket, a coluna <strong>não é alterada</strong>. A prioridade (<code>hs_ticket_priority</code>) também não é modificada. Apenas o processamento das observações continua normalmente.</p>
+        </div>
+      </div>
+
+      <div class="alert alert-warn">
+        <strong>Por que essa regra existe:</strong> em tickets de chat o analista frequentemente começa a atender enquanto o bot ainda está coletando informações. Se ele mover o ticket para "Em atendimento" antes do chat fechar, o sistema respeita essa decisão e não desfaz o movimento.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== FALLBACK ===== -->
+    <div class="section" id="fallback">
+      <div class="section-header">
+        <div class="section-tag">Regras especiais</div>
+        <div class="section-title">Fallback <span>automático</span></div>
+        <div class="section-desc">Nenhum ticket fica sem processamento por falha técnica. O sistema tem proteções em múltiplas camadas.</div>
+      </div>
+
+      <h3>Fallback da categorização</h3>
+      <p>Se o Contexto.AI não retornar um JSON válido ou der timeout, o sistema usa a <strong>matriz de decisão em Python</strong> com o módulo detectado por palavras-chave e assume o tipo <strong>dúvida</strong> como padrão conservador. O ticket ainda é movido para a coluna correta.</p>
+
+      <h3>Fallback do módulo</h3>
+      <p>Se nenhuma palavra-chave for detectada, o módulo padrão é <code>configuracoes</code> — o de menor peso. Isso garante que nenhum ticket receba prioridade indevidamente alta por falta de informação.</p>
+
+      <h3>Fallback do conteúdo</h3>
+      <p>Se não houver e-mail nem mensagens de chat, o sistema usa o campo <code>content</code> do ticket como fallback. Se esse também estiver vazio, cria a Obs 2 com a mensagem "Não foi possível analisar o conteúdo deste ticket."</p>
+
+      <h3>Fallback do plano</h3>
+      <p>Se <code>plano_contratado_easyjur</code> estiver vazio (ex: ticket sem plano mapeado), o sistema usa <code>Premium</code> como padrão — o plano de menor peso entre os planos pagos — garantindo que a prioridade não seja superestimada.</p>
+
+      <div class="alert alert-success">
+        <strong>Proteção contra loops:</strong> a chave <code>obs3_disparada:{ticket_id}</code> no Redis garante que a Obs 3 só dispare uma vez por ticket, mesmo que o coordenador seja chamado múltiplas vezes.
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== IDS ===== -->
+    <div class="section" id="ids">
+      <div class="section-header">
+        <div class="section-tag">Identificação de empresa</div>
+        <div class="section-title">Os dois IDs de <span>empresa</span></div>
+        <div class="section-desc">O sistema usa dois identificadores distintos para a empresa, cada um com uma finalidade diferente. Confundi-los causa disparidade de dados entre as observações.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="border-top:3px solid var(--ej-red);">
+          <div class="card-title">id_empresa_ej</div>
+          <p><strong>O que é:</strong> ID interno do sistema EasyJur. Preenchido automaticamente no ticket pela integração.</p>
+          <p><strong>Usado para:</strong> buscar tickets da empresa (Obs 1, Obs 2, Obs 3). A função <code>buscar_todos_tickets_empresa_30_dias</code> e <code>buscar_tickets_empresa</code> filtram por este campo.</p>
+          <p><strong>Como obter:</strong> <code>buscar_id_empresa_ej(ticket_id)</code> — lê a propriedade <code>id_empresa_ej</code> do ticket.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--ej-info);">
+          <div class="card-title">company_id (HubSpot)</div>
+          <p><strong>O que é:</strong> ID do objeto empresa no CRM do HubSpot. Gerado pelo próprio HubSpot.</p>
+          <p><strong>Usado para:</strong> buscar propriedades da empresa no HubSpot (ex: <code>plano_contratado_ej</code>). Função <code>buscar_plano_empresa(company_id)</code>.</p>
+          <p><strong>Como obter:</strong> <code>buscar_company_id(ticket_id)</code> — busca via endpoint de associações nativas do HubSpot.</p>
+        </div>
+      </div>
+
+      <div class="alert alert-red">
+        <strong>Atenção:</strong> usar o <code>company_id</code> do HubSpot para filtrar tickets resulta em 0 resultados, porque o campo <code>id_empresa_ej</code> contém o ID interno do EasyJur — não o ID do HubSpot. Esse foi o motivo da disparidade encontrada na Obs 2 (mostrava 0 tickets enquanto a Obs 1 mostrava 16).
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+const items = document.querySelectorAll('.sidebar-item');
+items.forEach(item => {
+  item.addEventListener('click', () => {
+    items.forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      items.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
